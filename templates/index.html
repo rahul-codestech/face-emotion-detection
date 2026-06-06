@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmoSense — Face Emotion Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">◈</span>
+            <span class="logo-text">EmoSense</span>
+        </div>
+        <div class="header-tag">AI · EMOTION DETECTION · v1.0</div>
+    </header>
+
+    <main>
+        <!-- Left Panel: Camera -->
+        <section class="camera-panel">
+            <div class="panel-label">LIVE FEED</div>
+            <div class="camera-frame" id="cameraFrame">
+                <img id="videoFeed" src="/video_feed" alt="Live webcam feed">
+                <div class="scan-line"></div>
+                <div class="corner tl"></div>
+                <div class="corner tr"></div>
+                <div class="corner bl"></div>
+                <div class="corner br"></div>
+                <div class="status-dot"></div>
+                <span class="status-text">LIVE</span>
+            </div>
+
+            <!-- Upload image alternative -->
+            <div class="upload-zone" id="uploadZone">
+                <input type="file" id="fileInput" accept="image/*" hidden>
+                <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                    ↑ UPLOAD IMAGE
+                </button>
+                <span class="upload-hint">or drag & drop</span>
+            </div>
+        </section>
+
+        <!-- Right Panel: Emotion Data -->
+        <section class="data-panel">
+            <div class="panel-label">EMOTION ANALYSIS</div>
+
+            <!-- Dominant emotion display -->
+            <div class="dominant-card" id="dominantCard">
+                <div class="emotion-emoji" id="dominantEmoji">😐</div>
+                <div class="emotion-name" id="dominantName">NEUTRAL</div>
+                <div class="emotion-confidence" id="dominantConfidence">Analyzing...</div>
+            </div>
+
+            <!-- Emotion bars -->
+            <div class="emotion-bars" id="emotionBars">
+                <div class="bars-label">EMOTION BREAKDOWN</div>
+                <div id="barsContainer"></div>
+            </div>
+
+            <!-- History log -->
+            <div class="history-panel">
+                <div class="bars-label">DETECTION LOG</div>
+                <div class="history-log" id="historyLog">
+                    <div class="log-entry init">◈ System initialized. Waiting for face...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>Built with DeepFace · OpenCV · Flask</span>
+        <span class="footer-sep">◈</span>
+        <span>AIML Project — Face Emotion Detection</span>
+    </footer>
+
+    <script>
+        const EMOTION_EMOJIS = {{ emotion_emojis | safe }};
+        const EMOTION_COLORS = {{ emotion_colors | safe }};
+    </script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
