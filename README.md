@@ -1,22 +1,45 @@
 # 🎭 EmoSense — Real-Time Face Emotion Detection
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue?style=flat-square&logo=python)
-![Flask](https://img.shields.io/badge/Flask-3.0-black?style=flat-square&logo=flask)
-![DeepFace](https://img.shields.io/badge/DeepFace-0.0.91-green?style=flat-square)
-![OpenCV](https://img.shields.io/badge/OpenCV-4.9-red?style=flat-square&logo=opencv)
+<div align="center">
 
-A real-time face emotion detection web app built with **DeepFace**, **OpenCV**, and **Flask**.  
-Detects 7 emotions live from your webcam or from an uploaded image.
+![Python](https://img.shields.io/badge/Python-3.10-blue?style=for-the-badge&logo=python)
+![Flask](https://img.shields.io/badge/Flask-3.0-black?style=for-the-badge&logo=flask)
+![DeepFace](https://img.shields.io/badge/DeepFace-AI-green?style=for-the-badge)
+![OpenCV](https://img.shields.io/badge/OpenCV-4.9-red?style=for-the-badge&logo=opencv)
+![HuggingFace](https://img.shields.io/badge/🤗-Live%20Demo-yellow?style=for-the-badge)
+
+**A real-time face emotion detection web app that detects 7 emotions using AI**
+
+[🚀 Live Demo](https://huggingface.co/spaces/rahul2719/face-emotion-detection) · [📂 GitHub](https://github.com/rahul-codestech/face-emotion-detection) · [👤 LinkedIn](https://linkedin.com/in/rahulbangwal)
+
+</div>
 
 ---
 
-## 🚀 Features
+## 📸 Demo
 
-- 🎥 **Live webcam** emotion detection with bounding boxes
-- 📸 **Upload an image** for static analysis
-- 📊 **Emotion breakdown bars** (happy, sad, angry, fear, surprise, disgust, neutral)
-- 📋 **Real-time detection log** with timestamps
-- 🖥️ Sleek dark-theme UI with animated overlays
+> Upload any face image and get instant emotion analysis!
+
+| Emotion | Emoji | Description |
+|---------|-------|-------------|
+| Happy | 😄 | Joyful expression |
+| Sad | 😢 | Sorrowful expression |
+| Angry | 😠 | Angry expression |
+| Fear | 😨 | Fearful expression |
+| Surprise | 😲 | Surprised expression |
+| Disgust | 🤢 | Disgusted expression |
+| Neutral | 😐 | Neutral expression |
+
+---
+
+## ✨ Features
+
+- 🎥 **Live Webcam Detection** — Real-time emotion detection with bounding boxes
+- 📸 **Image Upload** — Upload any face image for instant analysis
+- 📊 **Emotion Breakdown** — See percentage scores for all 7 emotions
+- 📋 **Detection Log** — Real-time log with timestamps
+- 🌐 **Live Demo** — Deployed on Hugging Face Spaces
+- 🖥️ **Sleek Dark UI** — Animated scan-line overlay with real-time bars
 
 ---
 
@@ -24,51 +47,11 @@ Detects 7 emotions live from your webcam or from an uploaded image.
 
 | Layer | Technology |
 |-------|-----------|
-| Emotion AI | DeepFace (FER2013 model) |
+| Emotion AI | DeepFace |
 | Face Detection | OpenCV Haar Cascade |
 | Backend | Flask (Python) |
 | Frontend | HTML, CSS, Vanilla JS |
-
----
-
-## 📦 Installation
-
-### 1. Clone the repo
-```bash
-git clone https://github.com/YOUR_USERNAME/face-emotion-detection.git
-cd face-emotion-detection
-```
-
-### 2. Create virtual environment
-```bash
-python -m venv venv
-source venv/bin/activate        # Linux/Mac
-venv\Scripts\activate           # Windows
-```
-
-### 3. Install dependencies
-```bash
-pip install -r requirements.txt
-```
-
-> ⚠️ First run will download DeepFace model weights (~100MB). This is automatic.
-
-### 4. Run the app
-```bash
-python app.py
-```
-
-Open your browser at **http://localhost:5000**
-
----
-
-## 🎮 Usage
-
-| Action | How |
-|--------|-----|
-| Live detection | App starts webcam automatically |
-| Upload image | Click `↑ UPLOAD IMAGE` or drag & drop |
-| Back to webcam | Press `Esc` |
+| Live Demo | Hugging Face Spaces + Gradio |
 
 ---
 
@@ -77,51 +60,104 @@ Open your browser at **http://localhost:5000**
 ```
 face-emotion-detection/
 │
-├── app.py                  # Flask backend
-├── requirements.txt        # Python dependencies
+├── app.py                  ← Flask backend (webcam + image upload)
+├── requirements.txt        ← Python dependencies
+├── README.md               ← You are here!
+├── .gitignore
+│
 ├── templates/
-│   └── index.html          # Main UI
+│   └── index.html          ← Main UI
+│
 └── static/
     ├── css/
-    │   └── style.css       # Styling
+    │   └── style.css       ← Dark theme styling
     └── js/
-        └── main.js         # Frontend logic
+        └── main.js         ← Real-time emotion polling
 ```
 
 ---
 
-## 🧪 How It Works
+## 🚀 Run Locally
 
-1. Flask captures frames from the webcam using **OpenCV**
-2. Every 15 frames, **DeepFace** analyzes the face for 7 emotions
-3. Results are served via `/emotions` JSON endpoint
-4. Frontend polls every 500ms and updates the UI live
+### 1. Clone the repo
+```bash
+git clone https://github.com/rahul-codestech/face-emotion-detection.git
+cd face-emotion-detection
+```
+
+### 2. Create virtual environment
+```bash
+python -m venv venv
+venv\Scripts\activate        # Windows
+source venv/bin/activate     # Mac/Linux
+```
+
+### 3. Install dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the app
+```bash
+python app.py
+```
+
+Open browser at **http://localhost:5000** 🎉
+
+> ⚠️ First run downloads DeepFace model weights (~100MB) automatically.
 
 ---
 
-## 📸 Screenshots
+## 🌐 Live Demo
 
-> Add screenshots after running the app!
+Try it instantly — no setup needed!
+
+👉 **[https://huggingface.co/spaces/rahul2719/face-emotion-detection](https://huggingface.co/spaces/rahul2719/face-emotion-detection)**
 
 ---
 
-## 🌐 Deploy (Optional)
+## 🎮 How to Use
 
-You can deploy this to **Render** or **Railway** for free:
+| Action | How |
+|--------|-----|
+| Live webcam detection | App starts automatically |
+| Upload image | Click `↑ UPLOAD IMAGE` or drag & drop |
+| Back to webcam | Press `Esc` |
 
-- Add a `Procfile`: `web: python app.py`
-- Set `PORT` environment variable
-- Note: Webcam won't work on cloud — use image upload mode
+---
+
+## 🔧 How It Works
+
+```
+Image Input
+    ↓
+OpenCV Face Detection (Haar Cascade)
+    ↓
+DeepFace Emotion Analysis
+    ↓
+7 Emotion Scores (Happy, Sad, Angry, Fear, Surprise, Disgust, Neutral)
+    ↓
+Real-time UI Update
+```
 
 ---
 
 ## 👨‍💻 Author
 
-Made by **[Your Name]** — AIML Student  
-GitHub: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+**Rahul Bangwal**
+- 🎓 B.Tech CSE (AI & ML) — Maharishi Dayanand University
+- 💼 [LinkedIn](https://linkedin.com/in/rahulbangwal)
+- 🐙 [GitHub](https://github.com/rahul-codestech)
+- 📧 radherahul0727@gmail.com
 
 ---
 
 ## 📄 License
 
 MIT License — free to use and modify.
+
+---
+
+<div align="center">
+⭐ <b>If you found this useful, please star the repo!</b> ⭐
+</div>
